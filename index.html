@@ -147,6 +147,14 @@ h2{font-size:clamp(28px,7.2vw,38px)}
 .closing .inner{align-items:center;text-align:center}.closing .fim{justify-items:center}
 .closing .inner{position:relative}.closing .foot-mini{position:absolute;left:0;right:0;bottom:22px;margin:0;text-align:center}
 .closing .inner>.fim{margin-bottom:auto}
+.trouble .inner{justify-content:center}
+.trio{display:grid;gap:12px}
+.tcard{position:relative;padding:16px 16px 16px 64px;border-radius:18px;background:var(--glass);border:1px solid rgba(255,255,255,.1)}
+.tcard .tn{position:absolute;left:16px;top:14px;font:600 26px/1 var(--font-display);color:var(--gold2)}
+.tcard h3{font-family:var(--font-body);font-weight:700;letter-spacing:0;font-size:18px;margin-bottom:2px}
+.tcard p{color:var(--muted);font-size:15px}
+@media (min-width:900px){.trio{grid-template-columns:repeat(3,1fr);gap:16px}.tcard{padding:64px 20px 20px}.tcard .tn{left:20px;top:18px;font-size:34px}.trouble h2{font-size:clamp(34px,4vw,44px)}}
+.flow code{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -167,7 +175,7 @@ h2{font-size:clamp(28px,7.2vw,38px)}
             <p class="hint"><span class="h-m">← Deslize para ver as 4 fases →</span><span class="h-d">Use as setas abaixo para ver as 4 fases →</span></p>
           </div>
           <div class="chat" aria-hidden="true">
-            <div class="bub me"><small>Você</small>Inclua uma casa em Guarulhos, REO-0021.</div>
+            <div class="bub me"><small>Você</small>Inclua uma casa em Guarulhos.</div>
             <div class="bub ai"><small>Claude</small>Pronto! Revisei tudo e criei o PR. Posso fazer o merge?</div>
           </div>
         </div>
@@ -258,11 +266,11 @@ Gere o próximo código de referência da sequência.</pre>
 <div class="col">
         <p class="eyebrow"><b>Fase 3</b> O que eu quero fazer?</p>
         <h2>Remover ou alterar</h2>
-        <p class="lead">Use o <b>código de referência</b> que aparece no cartão do imóvel, como <code style="font:inherit;color:var(--gold2)">REO-0001</code>.</p>
+        <p class="lead">Use o <b>código de referência</b> que aparece no cartão do imóvel, como <code style="font:inherit;color:var(--gold2)">REO-0001</code>. Para remover uma foto, use o <b>número do arquivo</b>: "remova a foto 03 do REO-0005".</p>
         <div class="prompt">
           <div class="top"><span>Para remover</span><button class="copy" type="button">Copiar</button></div>
           <pre class="txt">Remova o imóvel (código de referência do imóvel)
-Remova (X) foto do imóvel (código de referência do imóvel)
+Remova a foto (número do arquivo, ex.: 03) do imóvel (código de referência do imóvel)
 Remova (X) informação do imóvel (código de referência do imóvel)</pre>
         </div>
         <div class="prompt">
@@ -288,7 +296,7 @@ Para: (escreva como deve ficar)</pre>
         <ol class="flow">
           <li><h3>Peça a revisão</h3><p>O Claude confere tudo que foi alterado e cria o PR.</p></li>
           <li><h3>Autorize o merge</h3><p>Se estiver tudo certo, responda "pode fazer o merge".</p></li>
-          <li><h3>Confira o site</h3><p>Em 1 a 5 minutos ele atualiza. Abra o site e aperte <code>Ctrl + F5</code>.</p></li>
+          <li><h3>Confira o site</h3><p>Em 1 a 5 minutos ele atualiza. Abra o site e recarregue: <code>Ctrl + F5</code> no Windows, <code>Cmd + Shift + R</code> no Mac. No celular, feche e abra a página.</p></li>
         </ol>
         <div class="prompt">
           <div class="top"><span>Copie e cole</span><button class="copy" type="button">Copiar</button></div>
@@ -302,7 +310,22 @@ Para: (escreva como deve ficar)</pre>
       <div class="veil"></div>
     </article>
 
-    <!-- 7 FECHAMENTO -->
+    <!-- 7 SE ALGO DER ERRADO -->
+    <article class="card trouble" data-title="Se algo der errado">
+      <div class="inner">
+        <p class="eyebrow">Suporte</p>
+        <h2>Se algo der errado</h2>
+        <div class="trio">
+          <div class="tcard"><span class="tn">01</span><h3>Pedido de permissão estranho</h3><p>O Claude pede para acessar algo que você não pediu.</p></div>
+          <div class="tcard"><span class="tn">02</span><h3>Aparece um erro</h3><p>Uma mensagem de erro ou algo que você não entendeu.</p></div>
+          <div class="tcard"><span class="tn">03</span><h3>O site não atualizou</h3><p>Passaram 5 minutos, você recarregou a página e nada mudou.</p></div>
+        </div>
+        <p class="note"><b>A regra é simples: não autorize nada e chame o Bruno.</b> Se você não tem certeza, parar é sempre seguro.</p>
+      </div>
+      <div class="veil"></div>
+    </article>
+
+    <!-- 8 FECHAMENTO -->
     <article class="card closing" data-title="Dúvidas">
       <div class="inner">
         <h2>Seu site atualizado numa conversa.</h2>
@@ -318,7 +341,7 @@ Para: (escreva como deve ficar)</pre>
   </div>
 
   <div class="meta">
-    <div class="cap"><span class="count"><b id="cur">01</b> / <span id="tot">07</span></span><span class="ttl" id="ttl"></span></div>
+    <div class="cap"><span class="count"><b id="cur">01</b> / <span id="tot">08</span></span><span class="ttl" id="ttl"></span></div>
     <div class="nav">
       <button type="button" class="rbtn" id="prev" aria-label="Slide anterior"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="rbtn" id="next" aria-label="Próximo slide"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -329,7 +352,7 @@ Para: (escreva como deve ficar)</pre>
 </div>
 
 <script>
-const CONFIG = { whatsapp: "5511954717132", mensagem: "Olá Bruno! Tenho uma dúvida sobre o treinamento de como atualizar o site da Reobote." };
+const CONFIG = { whatsapp: "5511945922976", mensagem: "Olá Bruno! Tenho uma dúvida sobre o treinamento de como atualizar o site da Reobote." };
 const $ = (s) => document.querySelector(s);
 $("#wa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensagem);
 
